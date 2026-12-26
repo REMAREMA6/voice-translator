@@ -9,6 +9,8 @@
 
 The reply's language comes from the message he replies to, so nothing is stored.
 
+**Now:** incoming voice notes to text only. Speaking back is built but off until an Inworld key is added (cost).
+
 **Left out on purpose:** calls, accounts, history, a custom app, cloning inside the bot.
 
 **Still to check:** his friends' languages with real voice notes, and how the reply appears when shared to WhatsApp.
