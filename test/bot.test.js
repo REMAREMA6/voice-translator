@@ -37,6 +37,13 @@ test('reply to a translation becomes speech in that language', async () => {
   assert.ok(calls.some((c) => c.url.endsWith('/sendVoice')));
 });
 
+test('without an Inworld key nothing is spoken', async () => {
+  const calls = stub();
+  await handle({ ...env, INWORLD_API_KEY: undefined }, { ...base, voice: { file_id: 'f' }, reply_to_message: { text: '🌍 French [fr]\n\nHello' } });
+  assert.ok(!calls.some((c) => c.url.includes('inworld')));
+  assert.doesNotMatch(sent(calls)[0], /Reply to this/);
+});
+
 test('strangers are refused before any paid call', async () => {
   const calls = stub();
   await handle(env, { ...base, from: { id: 8 }, voice: { file_id: 'f' } });
