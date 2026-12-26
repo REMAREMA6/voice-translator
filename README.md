@@ -22,3 +22,6 @@ Off for now because it costs more. The code is kept: adding `INWORLD_API_KEY` (a
 
 ## Scope
 Voice notes only. No calls, accounts or chat history.
+
+## Address
+The bot is served at `https://voice-translator-9nl.pages.dev`. That Cloudflare Pages project only runs `pages/_worker.js`, which passes each request to the `voice-translator` Worker through a service binding named `BOT`. Keys stay on the Worker.
